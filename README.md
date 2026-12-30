@@ -1,25 +1,33 @@
-# spring web 脚手架
+# scafflod
 
-> 一个通用的脚手架，简化每次需要搭新项目
+Spring Boot Web 通用基础脚手架，方便快速启动新项目。
 
-------
+## 已集成技术
 
-**使用方式**
+- Spring Boot Web / Spring Aspects
+- MyBatis + MyBatis Generator（逆向工程插件 `mybatis-generator-maven-plugin`）
+- Druid 连接池（`druid-spring-boot-starter`）
+- MySQL & SQLite（`sqlite-jdbc`）
+- Fastjson / Lombok
 
-`git clone https://github.com/MengW9/scafflod.git`
+## 目录结构
 
+```text
+.
+├── pom.xml                # Maven 依赖与代码生成插件配置
+├── db/test.db             # SQLite 示例数据库
+├── src/main/              # 脚手架基础代码与配置
+└── src/test/              # 测试代码
+```
 
+## 使用方式
 
-#### 20190926
+```bash
+git clone https://github.com/MengW9/scafflod.git
+mvn spring-boot:run
+```
 
-### 集成了MySql、MyBatis、MyBatis逆向工程
-### 新增Lombok依赖  Restful风格
+## 变更记录
 
-------
-
-#### 20191202
-
-### 使用druid连接池
-### 新增多数据源依赖  Mysqk和Sqlite数据库
-
-------
+- `2019-09-26`：集成 MySQL、MyBatis、MyBatis 逆向工程，新增 Lombok 与 RESTful 风格基础配置。
+- `2019-12-02`：切换/接入 Druid 数据源。
