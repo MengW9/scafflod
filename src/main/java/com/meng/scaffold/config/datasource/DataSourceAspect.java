@@ -35,15 +35,22 @@ public class DataSourceAspect implements Ordered {
         MethodSignature signature = (MethodSignature) point.getSignature();
         Method method = signature.getMethod();
         DataSource ds = method.getAnnotation(DataSource.class);
-        // 通过判断 DataSource 中的值来判断当前方法应用哪个数据源
+        if (ds == null) {
+            return point.proceed();
+        }
+        // Why: 记录并恢复外层数据源上下文，避免嵌套调用 @DataSource 方法时提前 clear 导致外层切库失效
+        String previous = DynamicDataSource.getDataSource();
         DynamicDataSource.setDataSource(ds.value());
-        System.out.println("当前数据源: " + ds.value());
-        logger.debug("set datasource is " + ds.value());
+        logger.debug("set datasource is {}", ds.value());
         try {
             return point.proceed();
         } finally {
-            DynamicDataSource.clearDataSource();
-            logger.debug("clean datasource");
+            if (previous == null) {
+                DynamicDataSource.clearDataSource();
+            } else {
+                DynamicDataSource.setDataSource(previous);
+            }
+            logger.debug("restore datasource to {}", previous);
         }
     }
 
